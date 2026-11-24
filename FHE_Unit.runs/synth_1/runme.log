@@ -1,0 +1,462 @@
+
+*** Running vivado
+    with args -log FHE_top_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source FHE_top_wrapper.tcl
+
+
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 11-nov-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Wed Nov 18 20:10:42 2026
+# Process ID         : 160380
+# Current directory  : C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.runs/synth_1
+# Command line       : vivado.exe -log FHE_top_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source FHE_top_wrapper.tcl
+# Log file           : C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.runs/synth_1/FHE_top_wrapper.vds
+# Journal file       : C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.runs/synth_1\vivado.jou
+# Running On         : Nieepie
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 7 5800X 8-Core Processor             
+# CPU Frequency      : 3793 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 17098 MB
+# Swap memory        : 17847 MB
+# Total Virtual      : 34946 MB
+# Available Virtual  : 5317 MB
+#-----------------------------------------------------------
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Wed Nov 18 20:10:42 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source FHE_top_wrapper.tcl -notrace
+create_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 583.484 ; gain = 267.941
+Command: synth_design -top FHE_top_wrapper -part xc7z045ffg676-3 -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7z045'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7z045'
+INFO: [Device 21-403] Loading part xc7z045ffg676-3
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 38648
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1447.793 ; gain = 578.227
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'FHE_top_wrapper' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:22]
+INFO: [Synth 8-6157] synthesizing module 'AdderController' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/AdderController.sv:23]
+	Parameter CIPHERTEXT_MODULUS bound to: 32 - type: integer 
+	Parameter WIDTH bound to: 8 - type: integer 
+	Parameter MAX_DEGREE bound to: 1024 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'CoeffAdder' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/CoeffAdder.sv:24]
+	Parameter WIDTH bound to: 8 - type: integer 
+	Parameter MODULUS bound to: 32 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'CoeffAdder' (0#1) [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/CoeffAdder.sv:24]
+INFO: [Synth 8-6155] done synthesizing module 'AdderController' (0#1) [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/AdderController.sv:23]
+INFO: [Synth 8-6155] done synthesizing module 'FHE_top_wrapper' (0#1) [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:22]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1023]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1022]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1021]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1020]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1019]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1018]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1017]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1016]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1015]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1014]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1013]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1012]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1011]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1010]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1009]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1008]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1007]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1006]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1005]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1004]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1003]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1002]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1001]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[1000]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[999]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[998]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[997]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[996]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[995]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[994]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[993]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[992]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[991]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[990]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[989]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[988]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[987]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[986]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[985]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[984]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[983]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[982]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[981]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[980]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[979]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[978]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[977]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[976]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[975]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[974]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[973]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[972]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[971]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[970]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[969]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[968]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[967]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[966]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[965]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[964]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[963]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[962]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[961]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[960]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[959]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[958]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[957]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[956]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[955]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[954]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[953]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[952]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[951]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[950]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[949]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[948]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[947]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[946]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[945]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[944]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[943]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[942]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[941]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[940]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[939]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[938]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[937]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[936]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[935]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[934]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[933]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[932]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[931]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[930]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[929]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[928]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[927]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[926]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[925]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-87] always_comb on 'poly_out_d_reg[924]' did not result in combinational logic [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+INFO: [Common 17-14] Message 'Synth 8-87' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:48 ; elapsed = 00:00:56 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:49 ; elapsed = 00:00:58 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:49 ; elapsed = 00:00:58 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.486 . Memory (MB): peak = 4251.164 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/constrs_1/new/constr.xdc]
+WARNING: [Constraints 18-6211] Setting input delay on a clock pin 'clk_i' relative to clock 'sys_clk' defined on the same pin is not supported, ignoring it [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/constrs_1/new/constr.xdc:2]
+Finished Parsing XDC File [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/constrs_1/new/constr.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 4251.164 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 4251.164 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:01:06 ; elapsed = 00:01:27 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z045ffg676-3
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:01:06 ; elapsed = 00:01:27 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:01:06 ; elapsed = 00:01:27 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1023]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1022]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1021]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1020]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1019]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1018]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1017]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1016]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1015]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1014]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1013]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1012]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1011]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1010]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1009]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1008]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1007]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1006]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1005]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1004]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1003]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1002]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1001]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[1000]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[999]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[998]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[997]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[996]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[995]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[994]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[993]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[992]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[991]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[990]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[989]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[988]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[987]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[986]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[985]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[984]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[983]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[982]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[981]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[980]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[979]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[978]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[977]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[976]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[975]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[974]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[973]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[972]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[971]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[970]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[969]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[968]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[967]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[966]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[965]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[964]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[963]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[962]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[961]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[960]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[959]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[958]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[957]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[956]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[955]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[954]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[953]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[952]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[951]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[950]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[949]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[948]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[947]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[946]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[945]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[944]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[943]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[942]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[941]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[940]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[939]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[938]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[937]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[936]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[935]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[934]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[933]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[932]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[931]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[930]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[929]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[928]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[927]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[926]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[925]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+WARNING: [Synth 8-327] inferring latch for variable 'poly_out_d_reg[924]' [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v:47]
+INFO: [Common 17-14] Message 'Synth 8-327' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:01:10 ; elapsed = 00:01:31 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input    9 Bit       Adders := 32    
+	   2 Input    8 Bit       Adders := 32    
+	   2 Input    5 Bit       Adders := 1     
++---Registers : 
+	                8 Bit    Registers := 2048  
+	                5 Bit    Registers := 1     
+	                1 Bit    Registers := 2     
++---Muxes : 
+	   2 Input    8 Bit        Muxes := 32    
+	   2 Input    1 Bit        Muxes := 65    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 900 (col length:140)
+BRAMs: 1090 (col length: RAMB18 140 RAMB36 70)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:09 ; elapsed = 00:02:33 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:02:15 ; elapsed = 00:02:40 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:02:23 ; elapsed = 00:02:49 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:02:29 ; elapsed = 00:02:55 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:02:34 ; elapsed = 00:03:01 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:34 ; elapsed = 00:03:01 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:36 ; elapsed = 00:03:02 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:36 ; elapsed = 00:03:02 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:36 ; elapsed = 00:03:02 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:36 ; elapsed = 00:03:03 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY4 |    96|
+|2     |LUT1   |   227|
+|3     |LUT2   |    65|
+|4     |LUT3   |     2|
+|5     |LUT4   |    98|
+|6     |LUT5   |   290|
+|7     |LUT6   |  4353|
+|8     |MUXF7  |  2048|
+|9     |MUXF8  |  1024|
+|10    |FDRE   | 16520|
+|11    |LDC    |  8192|
++------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:36 ; elapsed = 00:03:03 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1024 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:38 ; elapsed = 00:02:44 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+Synthesis Optimization Complete : Time (s): cpu = 00:02:36 ; elapsed = 00:03:03 . Memory (MB): peak = 4251.164 ; gain = 3381.598
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.504 . Memory (MB): peak = 4251.164 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 11360 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 2 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 4251.164 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 8192 instances were transformed.
+  LDC => LDCE: 8192 instances
+
+Synth Design complete | Checksum: 9bc237b1
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+23 Infos, 201 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:02:49 ; elapsed = 00:03:35 . Memory (MB): peak = 4251.164 ; gain = 3667.680
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.528 . Memory (MB): peak = 4251.164 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.runs/synth_1/FHE_top_wrapper.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file FHE_top_wrapper_utilization_synth.rpt -pb FHE_top_wrapper_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Wed Nov 18 20:15:14 2026...

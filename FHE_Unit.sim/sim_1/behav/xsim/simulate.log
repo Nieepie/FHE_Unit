@@ -1,0 +1,5 @@
+Time resolution is 1 ps
+PASS [Boundary Wrap-Around]: All 1024 coefficients matched modulo 32!
+PASS [Random Polynomial]: All 1024 coefficients matched modulo 32!
+ALL TESTS PASSED SUCCESSFULLY!
+$finish called at time : 286001 ps : File "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sim_1/new/tb_FHE_adder.sv" Line 116

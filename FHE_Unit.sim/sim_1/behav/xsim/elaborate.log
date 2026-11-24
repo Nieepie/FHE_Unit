@@ -1,0 +1,18 @@
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/Vivado/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_FHE_adder_behav xil_defaultlib.tb_FHE_adder xil_defaultlib.glbl -log elaborate.log 
+INFO: [XSIM 43-3493] Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.fhe_pkg
+Compiling module xil_defaultlib.CoeffAdder(WIDTH=8,MODULUS=32)
+Compiling module xil_defaultlib.AdderController(CIPHERTEXT_MODUL...
+Compiling module xil_defaultlib.FHE_top_wrapper
+Compiling module xil_defaultlib.tb_FHE_adder
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_FHE_adder_behav

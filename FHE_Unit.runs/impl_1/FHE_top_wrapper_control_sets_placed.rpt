@@ -1,0 +1,113 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Wed Nov 18 20:19:31 2026
+| Host         : Nieepie running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file FHE_top_wrapper_control_sets_placed.rpt
+| Design       : FHE_top_wrapper
+| Device       : xc7z045
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    35 |
+|    Minimum number of control sets                        |    35 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    12 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    35 |
+| >= 0 to < 4        |     0 |
+| >= 4 to < 6        |     0 |
+| >= 6 to < 8        |     0 |
+| >= 8 to < 10       |     0 |
+| >= 10 to < 12      |     0 |
+| >= 12 to < 14      |     0 |
+| >= 14 to < 16      |     0 |
+| >= 16              |    35 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |               0 |            0 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |           16540 |         4241 |
+| Yes          | No                    | No                     |               0 |            0 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |            8192 |         4082 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++-----------------------+---------------------------------------------+-----------------------------------+------------------+----------------+--------------+
+|      Clock Signal     |                Enable Signal                |          Set/Reset Signal         | Slice Load Count | Bel Load Count | Bels / Slice |
++-----------------------+---------------------------------------------+-----------------------------------+------------------+----------------+--------------+
+|  clk_i                |                                             | adder_cipher/counter_q[4]_i_1_n_0 |               90 |            154 |         1.71 |
+|  clk_i                | adder_cipher/res_polynomial_reg[831]_36[0]  | adder_cipher/SR[0]                |              126 |            256 |         2.03 |
+|  clk_i                | adder_cipher/res_polynomial_reg[927]_38[0]  | adder_cipher/SR[0]                |              134 |            256 |         1.91 |
+|  clk_i                | adder_cipher/res_polynomial_reg[575]_57[0]  | adder_cipher/SR[0]                |              129 |            256 |         1.98 |
+|  clk_i                | adder_cipher/res_polynomial_reg[511]_59[0]  | adder_cipher/SR[0]                |              121 |            256 |         2.12 |
+|  clk_i                | adder_cipher/res_polynomial_reg[607]_56[0]  | adder_cipher/SR[0]                |              122 |            256 |         2.10 |
+|  clk_i                | adder_cipher/res_polynomial_reg[159]_45[0]  | adder_cipher/SR[0]                |              124 |            256 |         2.06 |
+|  clk_i                | adder_cipher/res_polynomial_reg[1023]_33[0] | adder_cipher/SR[0]                |              118 |            256 |         2.17 |
+|  clk_i                | adder_cipher/res_polynomial_reg[639]_55[0]  | adder_cipher/SR[0]                |              134 |            256 |         1.91 |
+|  clk_i                | adder_cipher/res_polynomial_reg[63]_48[0]   | adder_cipher/SR[0]                |              137 |            256 |         1.87 |
+|  clk_i                | adder_cipher/res_polynomial_reg[671]_54[0]  | adder_cipher/SR[0]                |              126 |            256 |         2.03 |
+|  clk_i                | adder_cipher/res_polynomial_reg[31]_50[0]   | adder_cipher/SR[0]                |              126 |            256 |         2.03 |
+|  clk_i                | adder_cipher/res_polynomial_reg[703]_53[0]  | adder_cipher/SR[0]                |              119 |            256 |         2.15 |
+|  clk_i                | adder_cipher/res_polynomial_reg[735]_52[0]  | adder_cipher/SR[0]                |              136 |            256 |         1.88 |
+|  clk_i                | adder_cipher/res_polynomial_reg[767]_32[0]  | adder_cipher/SR[0]                |              128 |            256 |         2.00 |
+|  clk_i                | adder_cipher/res_polynomial_reg[799]_51[0]  | adder_cipher/SR[0]                |              138 |            256 |         1.86 |
+|  clk_i                | adder_cipher/res_polynomial_reg[415]_41[0]  | adder_cipher/SR[0]                |              134 |            256 |         1.91 |
+|  clk_i                | adder_cipher/res_polynomial_reg[991]_35[0]  | adder_cipher/SR[0]                |              133 |            256 |         1.92 |
+|  clk_i                | adder_cipher/res_polynomial_reg[863]_34[0]  | adder_cipher/SR[0]                |              129 |            256 |         1.98 |
+|  clk_i                | adder_cipher/res_polynomial_reg[895]_39[0]  | adder_cipher/SR[0]                |              130 |            256 |         1.97 |
+|  clk_i                | adder_cipher/res_polynomial_reg[223]_49[0]  | adder_cipher/SR[0]                |              131 |            256 |         1.95 |
+|  clk_i                | adder_cipher/res_polynomial_reg[127]_46[0]  | adder_cipher/SR[0]                |              124 |            256 |         2.06 |
+|  clk_i                | adder_cipher/res_polynomial_reg[319]_40[0]  | adder_cipher/SR[0]                |              126 |            256 |         2.03 |
+|  clk_i                | adder_cipher/res_polynomial_reg[351]_43[0]  | adder_cipher/SR[0]                |              122 |            256 |         2.10 |
+|  clk_i                | adder_cipher/res_polynomial_reg[479]_60[0]  | adder_cipher/SR[0]                |              118 |            256 |         2.17 |
+|  clk_i                | adder_cipher/res_polynomial_reg[191]_44[0]  | adder_cipher/SR[0]                |              127 |            256 |         2.02 |
+|  clk_i                | adder_cipher/res_polynomial_reg[287]_42[0]  | adder_cipher/SR[0]                |              126 |            256 |         2.03 |
+|  clk_i                | adder_cipher/res_polynomial_reg[383]_62[0]  | adder_cipher/SR[0]                |              130 |            256 |         1.97 |
+|  clk_i                | adder_cipher/res_polynomial_reg[447]_61[0]  | adder_cipher/SR[0]                |              134 |            256 |         1.91 |
+|  clk_i                | adder_cipher/res_polynomial_reg[543]_58[0]  | adder_cipher/SR[0]                |              134 |            256 |         1.91 |
+|  clk_i                | adder_cipher/res_polynomial_reg[255]_63[0]  | adder_cipher/SR[0]                |              118 |            256 |         2.17 |
+|  clk_i                | adder_cipher/res_polynomial_reg[959]_37[0]  | adder_cipher/SR[0]                |              116 |            256 |         2.21 |
+|  clk_i                | adder_cipher/res_polynomial_reg[95]_47[0]   | adder_cipher/SR[0]                |              132 |            256 |         1.94 |
+|  adder_cipher/valid_o |                                             | poly_out_d[0]                     |             2529 |           8192 |         3.24 |
+|  clk_i                |                                             | adder_cipher/SR[0]                |             1622 |           8194 |         5.05 |
++-----------------------+---------------------------------------------+-----------------------------------+------------------+----------------+--------------+
+
+
