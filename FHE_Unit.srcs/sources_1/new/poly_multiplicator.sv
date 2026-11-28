@@ -18,14 +18,15 @@
 // Additional Comments:
 // 
 //////////////////////////////////////////////////////////////////////////////////
-
+import fhe_pkg::*;
+import ntt_pkg::*;
 
 module poly_multiplicator #(MAX_DEGREE)(
     input logic clk_i,
     input logic rst_ni,
-    input logic [0:0] poly1_i, // Adjust width
-    input logic [0:0] poly2_i, // Adjust Width
-    output logic [0:0] res_poly_o, // Adjust Width
+    input polynomial_t poly1_i, // Adjust width
+    input polynomial_t poly2_i, // Adjust Width
+    output polynomial_t res_poly_o, // Adjust Width
     output logic ready_o,
     input logic valid_i
     );

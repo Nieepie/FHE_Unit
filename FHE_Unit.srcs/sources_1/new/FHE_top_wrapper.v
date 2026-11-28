@@ -23,28 +23,30 @@ module FHE_top_wrapper (
     input clk_i,
     input rst_ni,
     input logic [2:0] optype_i,
-    input polynomial_t poly1,
-    input polynomial_t poly2,
+    input polynomial_t poly1_i,
+    input polynomial_t poly2_i,
     output polynomial_t poly_o,
     output logic valid_o
 );
     
     enum logic [2:0] {Encryption, Decryption_duplet, Decryption_triplet, Addition, Multiplication} op_e;
     
-    logic addition_finished;
+    logic addition_finished, mult_finished;     // Handshake signals
 
-    polynomial_t input_adder1, input_adder2, addition_result;
+    polynomial_t addition_result, mult_result;
     polynomial_t poly_out_d, poly_out_q;
     
     // Input Assignments
-    assign input_adder1 = poly1;
-    assign input_adder2 = poly2;
 
     always_comb begin : NextStateOutputLogic
         case (optype_i)
             Addition: 
                 if (addition_finished) begin
                     poly_out_d = addition_result;
+                end
+            Multiplication:
+                if (mult_finished) begin
+                    poly_out_d = mult_result;
                 end
             default: poly_out_d = '{default: '0};
         endcase
@@ -63,17 +65,11 @@ module FHE_top_wrapper (
     AdderController #(.CIPHERTEXT_MODULUS(CIPHERTEXT_MODULUS), .WIDTH(COEFF_WIDTH), .MAX_DEGREE(MAX_DEGREE)) adder_cipher (
         .clk_i(clk_i),
         .rst_ni(rst_ni),
-        .poly1_i(input_adder1),
-        .poly2_i(input_adder2),
+        .poly1_i(poly1_i),
+        .poly2_i(poly2_i),
         .poly_o(addition_result),
         .valid_o(addition_finished)
     );
-
-    //poly_adder #(.MODULUSX2(CIPHERTEXT_MODULUS), .MAX_DEGREE(MAX_DEGREE), .WIDTH(COEFF_WIDTH)) adder_cipher (
-    //    .poly1_i(input_adder1),
-    //    .poly2_i(input_adder2),
-    //    .res_poly_o(addition_result)
-    //);
     
     // Output Assignments
     assign poly_o = poly_out_q;
