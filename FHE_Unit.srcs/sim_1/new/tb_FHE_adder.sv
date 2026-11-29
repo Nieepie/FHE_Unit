@@ -39,8 +39,8 @@ module tb_FHE_adder;
         .clk_i    (clk_i),
         .rst_ni   (rst_ni),
         .optype_i (optype_i),
-        .poly1    (poly1),
-        .poly2    (poly2),
+        .poly1_i    (poly1),
+        .poly2_i    (poly2),
         .poly_o   (poly_o),
         .valid_o  (valid_o)
     );

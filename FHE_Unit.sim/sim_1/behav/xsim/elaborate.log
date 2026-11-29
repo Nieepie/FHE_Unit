@@ -10,7 +10,7 @@ Starting simulation data flow analysis
 Completed simulation data flow analysis
 Time Resolution for simulation is 1ps
 Compiling package xil_defaultlib.fhe_pkg
-Compiling module xil_defaultlib.CoeffAdder(WIDTH=8,MODULUS=32)
+Compiling module xil_defaultlib.CoeffAdder(WIDTH=32,MODULUS=1228...
 Compiling module xil_defaultlib.AdderController(CIPHERTEXT_MODUL...
 Compiling module xil_defaultlib.FHE_top_wrapper
 Compiling module xil_defaultlib.tb_FHE_adder

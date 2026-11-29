@@ -32,12 +32,12 @@ module AdderController #(CIPHERTEXT_MODULUS, WIDTH, MAX_DEGREE)(
     
     localparam MODULUS = CIPHERTEXT_MODULUS;
         
-    logic [4:0] counter_d, counter_q;  // Counter Variables to keep track of the progress of the calculation
+    logic [5:0] counter_d, counter_q;  // Counter Variables to keep track of the progress of the calculation
     logic valid;     // Whether or not the output of the addition is valid, should be held for one clock cycle
     
-    polynomial_slice_t lane_1   [31:0];
-    polynomial_slice_t lane_2   [31:0];
-    polynomial_slice_t lane_sum [31:0];
+    polynomial_slice_t lane_1   [LANE_SIZE - 1:0];
+    polynomial_slice_t lane_2   [LANE_SIZE - 1:0];
+    polynomial_slice_t lane_sum [LANE_SIZE - 1:0];
     
     polynomial_slice_t slice_1, slice_2, slice_sum;
         
@@ -51,10 +51,10 @@ module AdderController #(CIPHERTEXT_MODULUS, WIDTH, MAX_DEGREE)(
     
     // Counter logic
     always_comb begin : CounterNextStateLogic    
-        if (counter_q == 5'd31) begin
-            counter_d = 5'd0;
+        if (counter_q == 6'd63) begin
+            counter_d = 6'd0;
         end else begin
-            counter_d = counter_q + 5'd1;
+            counter_d = counter_q + 1;
         end
     end
     
@@ -73,14 +73,14 @@ module AdderController #(CIPHERTEXT_MODULUS, WIDTH, MAX_DEGREE)(
         if (!rst_ni) begin
             valid <= 1'b0;
         end else begin
-            valid <= (counter_q == 5'd31);
+            valid <= (counter_q == 6'd63);
         end
     end
     
     // Muxing the slices from the input polynomials
     always_comb begin : NextSliceLogic
-        for (int i = 0; i < 32; i++) begin
-            automatic int idx = (counter_q * 32) + i;
+        for (int i = 0; i < 64; i++) begin
+            automatic int idx = (counter_q * LANE_SIZE) + i;
             slice_1[i] = poly1_i[idx];
             slice_2[i] = poly2_i[idx];
         end
@@ -93,8 +93,8 @@ module AdderController #(CIPHERTEXT_MODULUS, WIDTH, MAX_DEGREE)(
         if (!rst_ni) begin
             res_polynomial <= '{default: '0};
         end else begin 
-            for (int j = 0; j < 32; j++) begin
-                res_polynomial[(counter_q * 32) + j] <= slice_sum[j];
+            for (int j = 0; j < 64; j++) begin
+                res_polynomial[(counter_q * LANE_SIZE) + j] <= slice_sum[j];
             end
         end
     end

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date             : Wed Nov 18 20:22:17 2026
+| Date             : Sat Nov 28 21:16:56 2026
 | Host             : Nieepie running 64-bit major release  (build 9200)
 | Command          : report_power -file FHE_top_wrapper_power_routed.rpt -pb FHE_top_wrapper_power_summary_routed.pb -rpx FHE_top_wrapper_power_routed.rpx
 | Design           : FHE_top_wrapper
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.796        |
+| Total On-Chip Power (W)  | 3.286        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.594        |
-| Device Static (W)        | 0.203        |
+| Dynamic (W)              | 3.063        |
+| Device Static (W)        | 0.223        |
 | Effective TJA (C/W)      | 1.9          |
-| Max Ambient (C)          | 98.5         |
-| Junction Temperature (C) | 26.5         |
+| Max Ambient (C)          | 93.8         |
+| Junction Temperature (C) | 31.2         |
 | Confidence Level         | Low          |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -52,16 +52,17 @@ Table of Contents
 +----------------+-----------+----------+-----------+-----------------+
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
-| Clocks         |     0.186 |        3 |       --- |             --- |
-| Slice Logic    |     0.157 |    32779 |       --- |             --- |
-|   LUT as Logic |     0.140 |     4830 |    218600 |            2.21 |
-|   F7/F8 Muxes  |     0.015 |     3072 |    218600 |            1.41 |
-|   CARRY4       |     0.002 |       96 |     54650 |            0.18 |
-|   Register     |     0.001 |    24732 |    437200 |            5.66 |
-|   Others       |     0.000 |        4 |       --- |             --- |
-| Signals        |     0.251 |    19330 |       --- |             --- |
-| Static Power   |     0.203 |          |           |                 |
-| Total          |     0.796 |          |           |                 |
+| Clocks         |     0.591 |        3 |       --- |             --- |
+| Slice Logic    |     0.804 |   163003 |       --- |             --- |
+|   LUT as Logic |     0.726 |    35589 |    218600 |           16.28 |
+|   F7/F8 Muxes  |     0.063 |    12160 |    218600 |            5.56 |
+|   Register     |     0.011 |    98576 |    437200 |           22.55 |
+|   CARRY4       |     0.005 |      272 |     54650 |            0.50 |
+|   Others       |     0.000 |        6 |       --- |             --- |
+|   BUFG         |     0.000 |        1 |        32 |            3.13 |
+| Signals        |     1.668 |    99754 |       --- |             --- |
+| Static Power   |     0.223 |          |           |                 |
+| Total          |     3.286 |          |           |                 |
 +----------------+-----------+----------+-----------+-----------------+
 
 
@@ -71,8 +72,8 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.647 |       0.594 |      0.054 |       NA    | Unspecified | NA         |
-| Vccaux    |       1.800 |     0.039 |       0.000 |      0.039 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     3.129 |       3.063 |      0.066 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |     0.042 |       0.000 |      0.042 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -84,7 +85,7 @@ Table of Contents
 | MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTVccaux |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccpint   |       1.000 |     0.017 |       0.000 |      0.017 |       NA    | Unspecified | NA         |
+| Vccpint   |       1.000 |     0.020 |       0.000 |      0.020 |       NA    | Unspecified | NA         |
 | Vccpaux   |       1.800 |     0.010 |       0.000 |      0.010 |       NA    | Unspecified | NA         |
 | Vccpll    |       1.800 |     0.003 |       0.000 |      0.003 |       NA    | Unspecified | NA         |
 | Vcco_ddr  |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -144,11 +145,12 @@ Table of Contents
 3.1 By Hierarchy
 ----------------
 
-+-----------------+-----------+
-| Name            | Power (W) |
-+-----------------+-----------+
-| FHE_top_wrapper |     0.594 |
-|   adder_cipher  |     0.496 |
-+-----------------+-----------+
++----------------------+-----------+
+| Name                 | Power (W) |
++----------------------+-----------+
+| FHE_top_wrapper      |     3.063 |
+|   adder_cipher       |     2.756 |
+|     poly_slice_adder |     1.504 |
++----------------------+-----------+
 
 
