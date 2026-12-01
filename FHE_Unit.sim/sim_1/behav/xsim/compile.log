@@ -5,5 +5,26 @@ INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/ETHZ/PnS_SSD/VerilogFiles/
 INFO: [VRFC 10-311] analyzing module CoeffAdder
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/FHE_top_wrapper.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module FHE_top_wrapper
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/poly_adder.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module poly_adder
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/poly_multiplicator.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module poly_multiplicator
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/NttAGU.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module NttAGU
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/ntt_pkg.sv" into library xil_defaultlib
+WARNING: [VRFC 10-8896] design element 'ntt_pkg' is previously defined; ignoring this definition [C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/ntt_pkg.sv:5]
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/ntt_butterfly.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ntt_butterfly
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/ntt_controller.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ntt_controller
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/ntt_polymul.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ntt_polymul
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/ntt_modmul.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ntt_modmul
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sources_1/new/ntt_memories.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ntt_coeff_ram
+INFO: [VRFC 10-311] analyzing module ntt_twiddle_rom
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sim_1/new/tb_ntt_polymul.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_ntt_polymul
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sim_1/new/tb_FHE_adder.sv" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module tb_FHE_adder

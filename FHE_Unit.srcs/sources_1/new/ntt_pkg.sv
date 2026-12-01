@@ -10,8 +10,9 @@ package ntt_pkg;
   localparam int Q       = 12289;   // prime, Q = 1 (mod 2N)
   localparam int COEFF_W = 14;
   localparam int PSI     = 7;       // primitive 2N-th root of unity: PSI^N = -1 (mod Q)
-
+  
   typedef logic [COEFF_W-1:0] coeff_t;
+
 
   // Operation carried through the pipeline
   typedef enum logic [1:0] {

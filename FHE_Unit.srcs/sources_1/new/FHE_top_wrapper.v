@@ -25,8 +25,8 @@ module FHE_top_wrapper (
     input logic [2:0] optype_i,
     input polynomial_t poly1_i,
     input polynomial_t poly2_i,
-    output polynomial_t poly_o,
-    output logic valid_o
+    output coeff_t coeff_o,
+    output logic done_o
 );
     
     enum logic [2:0] {Encryption, Decryption_duplet, Decryption_triplet, Addition, Multiplication} op_e;
@@ -55,10 +55,10 @@ module FHE_top_wrapper (
     always_ff @( posedge clk_i ) begin : OutputStateAssign
         if (!rst_ni) begin
             poly_out_q <= '{default: '0};
-            valid_o <= 1'b0;
+            done_o <= 1'b0;
         end else begin
             poly_out_q <= poly_out_d;
-            valid_o <= (optype_i == Addition) && addition_finished;
+            done_o <= (optype_i == Addition) && addition_finished;
         end
     end
     

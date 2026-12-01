@@ -24,6 +24,8 @@
 //   s+16 BF      : butterfly output (BF_LAT = 12)
 //   s+17 WR      : RAM write port registers (write presented; "retire" pulse)
 // ============================================================================
+import fhe_pkg::*;
+
 module ntt_polymul import ntt_pkg::*; #(
   parameter bit STAGE_BARRIERS = 1'b1      // see ntt_controller
 ) (

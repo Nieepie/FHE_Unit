@@ -17,10 +17,9 @@
 // Additional Comments:
 // 
 //////////////////////////////////////////////////////////////////////////////////
-
-
 `timescale 1ns / 1ps
 import fhe_pkg::*;
+typedef logic [COEFF_WIDTH-1:0] coeff_t;
 
 module tb_FHE_adder;
 

@@ -32,7 +32,7 @@ module AdderController #(CIPHERTEXT_MODULUS, WIDTH, MAX_DEGREE)(
     
     localparam MODULUS = CIPHERTEXT_MODULUS;
         
-    logic [5:0] counter_d, counter_q;  // Counter Variables to keep track of the progress of the calculation
+    logic [9:0] counter_d, counter_q;  // Counter Variables to keep track of the progress of the calculation
     logic valid;     // Whether or not the output of the addition is valid, should be held for one clock cycle
     
     polynomial_slice_t lane_1   [LANE_SIZE - 1:0];
@@ -51,8 +51,8 @@ module AdderController #(CIPHERTEXT_MODULUS, WIDTH, MAX_DEGREE)(
     
     // Counter logic
     always_comb begin : CounterNextStateLogic    
-        if (counter_q == 6'd63) begin
-            counter_d = 6'd0;
+        if (counter_q == 10'd1023) begin
+            counter_d = 10'd0;
         end else begin
             counter_d = counter_q + 1;
         end
@@ -73,13 +73,13 @@ module AdderController #(CIPHERTEXT_MODULUS, WIDTH, MAX_DEGREE)(
         if (!rst_ni) begin
             valid <= 1'b0;
         end else begin
-            valid <= (counter_q == 6'd63);
+            valid <= (counter_q == 10'd1023);
         end
     end
     
     // Muxing the slices from the input polynomials
     always_comb begin : NextSliceLogic
-        for (int i = 0; i < 64; i++) begin
+        for (int i = 0; i < 1024; i++) begin
             automatic int idx = (counter_q * LANE_SIZE) + i;
             slice_1[i] = poly1_i[idx];
             slice_2[i] = poly2_i[idx];
@@ -93,7 +93,7 @@ module AdderController #(CIPHERTEXT_MODULUS, WIDTH, MAX_DEGREE)(
         if (!rst_ni) begin
             res_polynomial <= '{default: '0};
         end else begin 
-            for (int j = 0; j < 64; j++) begin
+            for (int j = 0; j < 1024; j++) begin
                 res_polynomial[(counter_q * LANE_SIZE) + j] <= slice_sum[j];
             end
         end

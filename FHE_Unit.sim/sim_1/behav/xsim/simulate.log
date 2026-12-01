@@ -1,5 +1,17 @@
 Time resolution is 1 ps
-PASS [Boundary Wrap-Around]: All 1024 coefficients matched modulo 12289!
-PASS [Random Polynomial]: All 1024 coefficients matched modulo 12289!
-ALL TESTS PASSED SUCCESSFULLY!
-$finish called at time : 542001 ps : File "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sim_1/new/tb_FHE_adder.sv" Line 116
+STAGE_BARRIERS = 1
+[modmul] checking 473734 products, latency 9 ...
+[modmul] PASS (473734 products)
+[zero * random] PASS   (17682 cycles = 70.7 us @ 250 MHz)
+[one * random] PASS   (17682 cycles = 70.7 us @ 250 MHz)
+[x * x^(N-1) = -1] PASS   (17682 cycles = 70.7 us @ 250 MHz)
+[all Q-1] PASS   (17682 cycles = 70.7 us @ 250 MHz)
+[random #0] PASS   (17682 cycles = 70.7 us @ 250 MHz)
+[random #1] PASS   (17682 cycles = 70.7 us @ 250 MHz)
+[random #2] PASS   (17682 cycles = 70.7 us @ 250 MHz)
+[random #3] PASS   (17682 cycles = 70.7 us @ 250 MHz)
+[random #4] PASS   (17682 cycles = 70.7 us @ 250 MHz)
+[random #5] PASS   (17682 cycles = 70.7 us @ 250 MHz)
+------------------------------------------------------------
+ALL TESTS PASSED
+$finish called at time : 2684320 ns : File "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sim_1/new/tb_ntt_polymul.sv" Line 254
