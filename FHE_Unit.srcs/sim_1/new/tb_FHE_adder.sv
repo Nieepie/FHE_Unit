@@ -27,7 +27,7 @@ module tb_FHE_adder;
 
     logic        clk_i;
     logic        rst_ni;
-    logic [2:0]  optype_i;
+    logic        optype_i;
     polynomial_t poly1;
     polynomial_t poly2;
     polynomial_t poly_o;
@@ -41,7 +41,7 @@ module tb_FHE_adder;
         .poly1_i    (poly1),
         .poly2_i    (poly2),
         .poly_o   (poly_o),
-        .valid_o  (valid_o)
+        .done_o  (valid_o)
     );
 
     // Clock generator
@@ -75,7 +75,7 @@ module tb_FHE_adder;
     initial begin
         // Initialize signals
         rst_ni   = 1'b0;
-        optype_i = 3'd3; // Addition
+        optype_i = 1'b0; // Addition
         poly1    = '{default: '0};
         poly2    = '{default: '0};
 

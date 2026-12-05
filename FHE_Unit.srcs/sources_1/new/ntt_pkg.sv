@@ -1,91 +1,97 @@
 `timescale 1ns / 1ps
 // ============================================================================
 // ntt_pkg: parameters, latencies, twiddle-table generation, modular helpers
+//
+// Naming legend (symbols of the NTT literature -> identifiers used here):
+//   N = NUM_COEFFS,  Q = MODULUS,  psi = PSI_ROOT_OF_UNITY
 // ============================================================================
 package ntt_pkg;
 
-  // ---------------- Ring Z_Q[x] / (x^N + 1) ----------------
-  localparam int N       = 1024;
-  localparam int LOGN    = 10;
-  localparam int Q       = 12289;   // prime, Q = 1 (mod 2N)
-  localparam int COEFF_W = 14;
-  localparam int PSI     = 7;       // primitive 2N-th root of unity: PSI^N = -1 (mod Q)
-  
-  typedef logic [COEFF_W-1:0] coeff_t;
+  // ---------------- Ring Z_MODULUS[x] / (x^NUM_COEFFS + 1) ----------------
+  localparam int NUM_COEFFS        = 1024;
+  localparam int LOG2_NUM_COEFFS   = 10;
+  localparam int MODULUS           = 12289;  // prime, MODULUS = 1 (mod 2 * NUM_COEFFS)
+  localparam int COEFF_WIDTH       = 14;
+  localparam int PSI_ROOT_OF_UNITY = 7;      // primitive 2N-th root of unity: psi^N = -1 (mod Q)
 
+  typedef logic [COEFF_WIDTH-1:0] coeff_t;
 
   // Operation carried through the pipeline
   typedef enum logic [1:0] {
-    OP_CT = 2'd0,   // Cooley-Tukey butterfly   (forward NTT)
-    OP_GS = 2'd1,   // Gentleman-Sande butterfly (inverse NTT, with 1/2 scaling)
-    OP_PW = 2'd2,   // pointwise product A[i]*B[i] -> A[i]
-    OP_RD = 2'd3    // result read-out (bypasses the arithmetic)
-  } op_e;
+    OpCooleyTukey    = 2'd0,   // Cooley-Tukey butterfly   (forward NTT)
+    OpGentlemanSande = 2'd1,   // Gentleman-Sande butterfly (inverse NTT, with 1/2 scaling)
+    OpPointwise      = 2'd2,   // pointwise product A[i]*B[i] -> A[i]
+    OpReadOut        = 2'd3    // result read-out (bypasses the arithmetic)
+  } ntt_op_e;
 
   // ---------------- Pipeline latencies (cycles) ----------------
-  localparam int RAM_RD_LAT = 2;                  // address reg -> registered read data
-  localparam int MODMUL_LAT = 9;                  // see ntt_modmul.sv
-  localparam int BF_LAT     = MODMUL_LAT + 3;     // input reg + pre-add reg + mul + output reg
+  localparam int RAM_READ_LATENCY  = 2;                           // address reg -> read data reg
+  localparam int MODMUL_LATENCY    = 2;                           // see ntt_modmul.sv
+  localparam int BUTTERFLY_LATENCY = MODMUL_LATENCY + 3;          // in reg + pre-add reg + mul + out
 
   // ---------------- Barrett reduction constants ----------------
-  // P = a*b < Q^2 < 2^28.  qhat = ((P >> BAR_LO) * BAR_MU) >> BAR_SH.
-  // Exhaustively checked: 0 <= P - qhat*Q < 2*Q  => one conditional subtract.
-  localparam int BAR_LO = 12;
-  localparam int BAR_SH = 16;
-  localparam int BAR_MU = (1 << (BAR_LO + BAR_SH)) / Q;   // 21843
+  // P = a*b < Q^2 < 2^28.  quotient = ((P >> BARRETT_LOW_BITS) * BARRETT_MU) >> BARRETT_SHIFT.
+  // Exhaustively checked: 0 <= P - quotient*Q < 2*Q  => one conditional subtract.
+  localparam int BARRETT_LOW_BITS = 12;
+  localparam int BARRETT_SHIFT    = 16;
+  localparam int BARRETT_MU       = (1 << (BARRETT_LOW_BITS + BARRETT_SHIFT)) / MODULUS;  // 21843
 
   // ---------------- Elaboration-time twiddle generation ----------------
-  function automatic int modpow(int base, int e);
-    int r = 1;
-    int b = base % Q;
-    int x = e;
-    while (x > 0) begin
-      if (x[0]) r = (r * b) % Q;
-      b = (b * b) % Q;
-      x = x >> 1;
+  function automatic int mod_pow(int base, int exponent);
+    longint result = 1;
+    longint base_power = base % MODULUS;
+    longint remaining_exponent = exponent;
+    while (remaining_exponent > 0) begin
+      if (remaining_exponent[0]) result = (result * base_power) % MODULUS;
+      base_power = (base_power * base_power) % MODULUS;
+      remaining_exponent = remaining_exponent >> 1;
     end
-    return r;
+    return result;
   endfunction
 
-  function automatic int bitrev(int x);
-    int r = 0;
-    for (int i = 0; i < LOGN; i++) r = (r << 1) | ((x >> i) & 1);
-    return r;
+  function automatic int bit_reverse(int value);
+    longint reversed = 0;
+    for (int bit_idx = 0; bit_idx < LOG2_NUM_COEFFS; bit_idx++) begin
+      reversed = (reversed << 1) | ((value >> bit_idx) & 1);
+    end
+    return reversed;
   endfunction
 
-  // Forward table:  psi^bitrev(k)
-  function automatic coeff_t tw_fwd(int k);
-    return coeff_t'(modpow(PSI, bitrev(k)));
+  // Forward table:  psi^bit_reverse(index)
+  function automatic coeff_t twiddle_forward(int index);
+    return coeff_t'(mod_pow(PSI_ROOT_OF_UNITY, bit_reverse(index)));
   endfunction
 
-  // Inverse table:  psi^-bitrev(k) * 2^-1.  The 2^-1 folds the per-stage halving
+  // Inverse table:  psi^-bit_reverse(index) * 2^-1.  The 2^-1 folds the per-stage halving
   // of the GS butterfly's multiplied output into the twiddle (10 halvings = 1/N).
-  function automatic coeff_t tw_inv(int k);
-    int psi_inv = modpow(PSI, 2*N - 1);
-    return coeff_t'((modpow(psi_inv, bitrev(k)) * ((Q + 1) / 2)) % Q);
+  function automatic coeff_t twiddle_inverse(int index);
+    longint psi_inverse = mod_pow(PSI_ROOT_OF_UNITY, 2*NUM_COEFFS - 1);
+    return coeff_t'((mod_pow(psi_inverse, bit_reverse(index)) * ((MODULUS + 1) / 2)) % MODULUS);
   endfunction
 
   // ---------------- Single-cycle modular helpers ----------------
   // Both candidates are computed in parallel and one is selected (short path).
-  function automatic coeff_t mod_add(coeff_t a, coeff_t b);
-    logic [COEFF_W:0] s, d;
-    s = {1'b0, a} + {1'b0, b};
-    d = s - (COEFF_W+1)'(Q);
-    return d[COEFF_W] ? s[COEFF_W-1:0] : d[COEFF_W-1:0];
+  function automatic coeff_t mod_add(coeff_t operand_a, coeff_t operand_b);
+    logic [COEFF_WIDTH:0] sum, sum_minus_modulus;
+    sum = {1'b0, operand_a} + {1'b0, operand_b};
+    sum_minus_modulus = sum - (COEFF_WIDTH+1)'(MODULUS);
+    return sum_minus_modulus[COEFF_WIDTH] ? sum[COEFF_WIDTH-1:0]
+                                          : sum_minus_modulus[COEFF_WIDTH-1:0];
   endfunction
 
-  function automatic coeff_t mod_sub(coeff_t a, coeff_t b);
-    logic [COEFF_W:0] d, e;
-    d = {1'b0, a} - {1'b0, b};
-    e = {1'b0, a} + (COEFF_W+1)'(Q) - {1'b0, b};
-    return d[COEFF_W] ? e[COEFF_W-1:0] : d[COEFF_W-1:0];
+  function automatic coeff_t mod_sub(coeff_t operand_a, coeff_t operand_b);
+    logic [COEFF_WIDTH:0] difference, difference_plus_modulus;
+    difference = {1'b0, operand_a} - {1'b0, operand_b};
+    difference_plus_modulus = {1'b0, operand_a} + (COEFF_WIDTH+1)'(MODULUS) - {1'b0, operand_b};
+    return difference[COEFF_WIDTH] ? difference_plus_modulus[COEFF_WIDTH-1:0]
+                                   : difference[COEFF_WIDTH-1:0];
   endfunction
 
-  // a / 2 mod Q   (a in [0, Q-1], Q odd)
-  function automatic coeff_t mod_half(coeff_t a);
-    logic [COEFF_W:0] t;
-    t = {1'b0, a} + (COEFF_W+1)'(Q);
-    return a[0] ? t[COEFF_W:1] : {1'b0, a[COEFF_W-1:1]};
+  // operand / 2 mod Q   (operand in [0, Q-1], Q odd)
+  function automatic coeff_t mod_halve(coeff_t operand);
+    logic [COEFF_WIDTH:0] operand_plus_modulus;
+    operand_plus_modulus = {1'b0, operand} + (COEFF_WIDTH+1)'(MODULUS);
+    return operand[0] ? operand_plus_modulus[COEFF_WIDTH:1] : {1'b0, operand[COEFF_WIDTH-1:1]};
   endfunction
 
 endpackage

@@ -1,120 +1,129 @@
 `timescale 1ns / 1ps
 // ============================================================================
-// ntt_butterfly: one pipelined butterfly, 1 operation / cycle, latency BF_LAT.
+// ntt_butterfly: one pipelined butterfly, 1 operation / cycle, latency BUTTERFLY_LATENCY.
 //
-//   OP_CT (forward):  x = u + w*v          y = u - w*v
-//   OP_GS (inverse):  x = (u + v) / 2      y = (u - v) * w      (w table has 1/2 folded in)
-//   OP_PW (pointwise):x = u * v            (y unused)
+//   OpCooleyTukey    (forward):  x = u + w*v          y = u - w*v
+//   OpGentlemanSande (inverse):  x = (u + v) / 2      y = (u - v) * w   (w table has 1/2 folded in)
+//   OpPointwise      (pointwise):x = u * v            (y unused)
 //
 // One shared modular multiplier serves all three ops; only its operands change:
 //   CT: (v , w)   GS: (u-v , w)   PW: (u , v)
 //
 // Pipeline (cycle numbers relative to the inputs being presented in cycle 0):
-//   1  input registers
-//   2  usub = u-v mod Q, sadd = u+v mod Q   (parallel to nothing else, short path)
+//   1  input registers                                   (_q)
+//   2  diff_uv = u-v mod Q, sum_uv = u+v mod Q           (_q2)
 //   2..11  operand mux -> ntt_modmul (9 stages); u / (u+v)/2 / op delayed alongside
 //   12 output stage: CT add/sub, GS pass-through, PW pass-through
 //
-// ctx_i is an opaque side-band (addresses, bank select, ...) delayed by BF_LAT.
+// context_i is an opaque side-band (addresses, bank select, ...) delayed by BUTTERFLY_LATENCY.
 // ============================================================================
 module ntt_butterfly import ntt_pkg::*; #(
-  parameter int CTX_W = 1
+  parameter int ContextWidth = 1
 ) (
-  input  logic             clk_i,
-  input  logic             rst_ni,
-  input  logic             valid_i,
-  input  op_e              op_i,
-  input  coeff_t           u_i,
-  input  coeff_t           v_i,
-  input  coeff_t           w_i,
-  input  logic [CTX_W-1:0] ctx_i,
-  output logic             valid_o,
-  output coeff_t           x_o,
-  output coeff_t           y_o,
-  output logic [CTX_W-1:0] ctx_o
+  input  logic                    clk_i,
+  input  logic                    rst_ni,
+  input  logic                    valid_i,
+  input  ntt_op_e                 op_i,
+  input  coeff_t                  operand_u_i,
+  input  coeff_t                  operand_v_i,
+  input  coeff_t                  twiddle_i,
+  input  logic [ContextWidth-1:0] context_i,
+  output logic                    valid_o,
+  output coeff_t                  result_x_o,
+  output coeff_t                  result_y_o,
+  output logic [ContextWidth-1:0] context_o
 );
 
   // ---- Stage 1: input registers ------------------------------------------
-  coeff_t u1, v1, w1;
-  op_e    op1;
+  coeff_t  operand_u_q, operand_v_q, twiddle_q;
+  ntt_op_e op_q;
   always_ff @(posedge clk_i) begin
-    u1  <= u_i;
-    v1  <= v_i;
-    w1  <= w_i;
-    op1 <= op_i;
+    operand_u_q <= operand_u_i;
+    operand_v_q <= operand_v_i;
+    twiddle_q   <= twiddle_i;
+    op_q        <= op_i;
   end
 
   // ---- Stage 2: pre-add / pre-subtract ------------------------------------
-  coeff_t u2, v2, w2, usub2, sadd2;
-  op_e    op2;
+  coeff_t  operand_u_q2, operand_v_q2, twiddle_q2, diff_uv_q2, sum_uv_q2;
+  ntt_op_e op_q2;
   always_ff @(posedge clk_i) begin
-    usub2 <= mod_sub(u1, v1);
-    sadd2 <= mod_add(u1, v1);
-    u2    <= u1;
-    v2    <= v1;
-    w2    <= w1;
-    op2   <= op1;
+    diff_uv_q2   <= mod_sub(operand_u_q, operand_v_q);
+    sum_uv_q2    <= mod_add(operand_u_q, operand_v_q);
+    operand_u_q2 <= operand_u_q;
+    operand_v_q2 <= operand_v_q;
+    twiddle_q2   <= twiddle_q;
+    op_q2        <= op_q;
   end
 
   // ---- Operand selection for the shared multiplier -------------------------
-  coeff_t ma, mb, mr;
+  coeff_t mul_operand_a, mul_operand_b, mul_result;
   always_comb begin
-    case (op2)
-      OP_CT:   ma = v2;
-      OP_GS:   ma = usub2;
-      default: ma = u2;        // OP_PW
+    case (op_q2)
+      OpCooleyTukey:    mul_operand_a = operand_v_q2;
+      OpGentlemanSande: mul_operand_a = diff_uv_q2;
+      default:          mul_operand_a = operand_u_q2;   // OpPointwise
     endcase
-    mb = (op2 == OP_PW) ? v2 : w2;
+    mul_operand_b = (op_q2 == OpPointwise) ? operand_v_q2 : twiddle_q2;
   end
 
-  ntt_modmul u_modmul (.clk_i(clk_i), .a_i(ma), .b_i(mb), .r_o(mr));
+ // TODO: Change back if modmul2 doesnt work
+  ntt_modmul2 u_modmul (
+    .clk_i      (clk_i),
+    .rst_ni     (rst_ni),
+    .operand_a_i(mul_operand_a),
+    .operand_b_i(mul_operand_b),
+    .result_o   (mul_result)
+  );
 
   // ---- Side paths aligned to the multiplier output --------------------------
-  coeff_t u_dly  [MODMUL_LAT];
-  coeff_t hx_dly [MODMUL_LAT];
-  op_e    op_dly [MODMUL_LAT];
+  coeff_t  operand_u_delay_q [MODMUL_LATENCY];
+  coeff_t  half_sum_delay_q  [MODMUL_LATENCY];
+  ntt_op_e op_delay_q        [MODMUL_LATENCY];
   always_ff @(posedge clk_i) begin
-    u_dly[0]  <= u2;
-    hx_dly[0] <= mod_half(sadd2);
-    op_dly[0] <= op2;
-    for (int i = 1; i < MODMUL_LAT; i++) begin
-      u_dly[i]  <= u_dly[i-1];
-      hx_dly[i] <= hx_dly[i-1];
-      op_dly[i] <= op_dly[i-1];
+    operand_u_delay_q[0] <= operand_u_q2;
+    half_sum_delay_q[0]  <= mod_halve(sum_uv_q2);
+    op_delay_q[0]        <= op_q2;
+    for (int stage_idx = 1; stage_idx < MODMUL_LATENCY; stage_idx++) begin
+      operand_u_delay_q[stage_idx] <= operand_u_delay_q[stage_idx-1];
+      half_sum_delay_q[stage_idx]  <= half_sum_delay_q[stage_idx-1];
+      op_delay_q[stage_idx]        <= op_delay_q[stage_idx-1];
     end
   end
 
   // ---- Stage 12: output stage ---------------------------------------------
   always_ff @(posedge clk_i) begin
-    case (op_dly[MODMUL_LAT-1])
-      OP_CT: begin
-        x_o <= mod_add(u_dly[MODMUL_LAT-1], mr);
-        y_o <= mod_sub(u_dly[MODMUL_LAT-1], mr);
+    case (op_delay_q[MODMUL_LATENCY-1])
+      OpCooleyTukey: begin
+        result_x_o <= mod_add(operand_u_delay_q[MODMUL_LATENCY-1], mul_result);
+        result_y_o <= mod_sub(operand_u_delay_q[MODMUL_LATENCY-1], mul_result);
       end
-      OP_GS: begin
-        x_o <= hx_dly[MODMUL_LAT-1];
-        y_o <= mr;
+      OpGentlemanSande: begin
+        result_x_o <= half_sum_delay_q[MODMUL_LATENCY-1];
+        result_y_o <= mul_result;
       end
-      default: begin            // OP_PW
-        x_o <= mr;
-        y_o <= mr;
+      default: begin            // OpPointwise
+        result_x_o <= mul_result;
+        result_y_o <= mul_result;
       end
     endcase
   end
 
-  // ---- Valid + context side-band (BF_LAT stages) ----------------------------
-  logic [BF_LAT-1:0]  vld_pipe;
-  logic [CTX_W-1:0]   ctx_pipe [BF_LAT];
+  // ---- Valid + context side-band (BUTTERFLY_LATENCY stages) -----------------
+  logic [BUTTERFLY_LATENCY-1:0] valid_pipe_q;
+  logic [ContextWidth-1:0]      context_pipe_q [BUTTERFLY_LATENCY];
   always_ff @(posedge clk_i) begin
-    if (!rst_ni) vld_pipe <= '0;
-    else         vld_pipe <= {vld_pipe[BF_LAT-2:0], valid_i};
+    if (!rst_ni) valid_pipe_q <= '0;
+    else         valid_pipe_q <= {valid_pipe_q[BUTTERFLY_LATENCY-2:0], valid_i};
   end
   always_ff @(posedge clk_i) begin
-    ctx_pipe[0] <= ctx_i;
-    for (int i = 1; i < BF_LAT; i++) ctx_pipe[i] <= ctx_pipe[i-1];
+    context_pipe_q[0] <= context_i;
+    for (int stage_idx = 1; stage_idx < BUTTERFLY_LATENCY; stage_idx++) begin
+      context_pipe_q[stage_idx] <= context_pipe_q[stage_idx-1];
+    end
   end
 
-  assign valid_o = vld_pipe[BF_LAT-1];
-  assign ctx_o   = ctx_pipe[BF_LAT-1];
+  assign valid_o   = valid_pipe_q[BUTTERFLY_LATENCY-1];
+  assign context_o = context_pipe_q[BUTTERFLY_LATENCY-1];
 
 endmodule

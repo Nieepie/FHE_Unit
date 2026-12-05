@@ -1,4 +1,7 @@
-Running: xsim.dir/tb_ntt_polymul_behav/xsimk.exe -simmode gui -wdb tb_ntt_polymul_behav.wdb -simrunnum 0 -socket 61670
+Running: xsim.dir/tb_ntt_polymul_behav/xsimk.exe -simmode gui -wdb tb_ntt_polymul_behav.wdb -simrunnum 0 -socket 62135
 Design successfully loaded
-Design Loading Memory Usage: 18124 KB (Peak: 18124 KB)
-Design Loading CPU Usage: 46 ms
+Design Loading Memory Usage: 18020 KB (Peak: 18020 KB)
+Design Loading CPU Usage: 108 ms
+Simulation completed
+Simulation Memory Usage: 31716 KB (Peak: 31716 KB)
+Simulation CPU Usage: 3343 ms

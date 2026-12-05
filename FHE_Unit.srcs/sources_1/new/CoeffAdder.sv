@@ -9,7 +9,7 @@
 // Project Name: 
 // Target Devices: 
 // Tool Versions: 
-// Description: Computes the addition of two polynomial slices, i.e. polynomials of degree 32. Addition is performed under modulo MODULUS.
+// Description: Computes the addition of two polynomial slices, i.e. polynomials of degree LANE_SIZE. Addition is performed under modulo MODULUS.
 // It is assumed that the calculation is performed within 1 clock cycle. 
 // 
 // Dependencies: 
@@ -32,7 +32,7 @@ module CoeffAdder #(WIDTH, MODULUS)(
     assign poly_o = mod_res_poly;
     
     always_comb begin : CoeffADD_MOD
-        for (int coeff_idx = 0; coeff_idx < 32; coeff_idx++) begin 
+        for (int coeff_idx = 0; coeff_idx < LANE_SIZE; coeff_idx++) begin 
             // Since the coefficients are between -MODULUS and MODULUS, we can reduce the Modulo operation to a conditional subtraction
 
             automatic logic [WIDTH:0] raw_sum;

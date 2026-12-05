@@ -1,7 +1,7 @@
 Vivado Simulator v2026.1
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
-Running: D:/Vivado/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_ntt_polymul_behav xil_defaultlib.tb_ntt_polymul xil_defaultlib.glbl -log elaborate.log 
+Running: D:/Vivado/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_fhe_top_wrapper_behav xil_defaultlib.tb_fhe_top_wrapper xil_defaultlib.glbl -log elaborate.log 
 INFO: [XSIM 43-3493] Using 2 slave threads.
 Starting static elaboration
 Pass Through NonSizing Optimizer
@@ -9,13 +9,19 @@ Completed static elaboration
 Starting simulation data flow analysis
 Completed simulation data flow analysis
 Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.fhe_pkg
+Compiling package xil_defaultlib.$unit_ntt_pkg_sv_1357014382
 Compiling package xil_defaultlib.ntt_pkg
+Compiling module xil_defaultlib.CoeffAdder(WIDTH=14,MODULUS=1228...
+Compiling module xil_defaultlib.AdderController(CIPHERTEXT_MODUL...
+Compiling module xil_defaultlib.fhe_poly_loader_default
 Compiling module xil_defaultlib.ntt_controller
 Compiling module xil_defaultlib.ntt_coeff_ram
 Compiling module xil_defaultlib.ntt_twiddle_rom
-Compiling module xil_defaultlib.ntt_modmul_default
-Compiling module xil_defaultlib.ntt_butterfly(CTX_W=24)
+Compiling module xil_defaultlib.ntt_modmul2
+Compiling module xil_defaultlib.ntt_butterfly(ContextWidth=24)
 Compiling module xil_defaultlib.ntt_polymul_default
-Compiling module xil_defaultlib.tb_ntt_polymul
+Compiling module xil_defaultlib.FHE_top_wrapper
+Compiling module xil_defaultlib.tb_fhe_top_wrapper
 Compiling module xil_defaultlib.glbl
-Built simulation snapshot tb_ntt_polymul_behav
+Built simulation snapshot tb_fhe_top_wrapper_behav
