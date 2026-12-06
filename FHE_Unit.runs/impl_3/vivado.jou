@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sun Dec  6 12:47:22 2026
+# Process ID         : 6884
+# Current directory  : C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.runs/impl_3
+# Command line       : vivado.exe -log FHE_top_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source FHE_top_wrapper.tcl -notrace
+# Log file           : C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.runs/impl_3/FHE_top_wrapper.vdi
+# Journal file       : C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.runs/impl_3\vivado.jou
+# Running On         : Nieepie
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 7 5800X 8-Core Processor             
+# CPU Frequency      : 3793 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 17098 MB
+# Swap memory        : 24674 MB
+# Total Virtual      : 41772 MB
+# Available Virtual  : 4760 MB
+#-----------------------------------------------------------
+source FHE_top_wrapper.tcl -notrace

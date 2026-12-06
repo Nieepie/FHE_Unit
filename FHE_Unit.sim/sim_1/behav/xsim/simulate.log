@@ -55,4 +55,4 @@ additions checked 25  (latency start->done: 1028..1028 cycles)
 multiplications checked 23  (latency start->done: 19651..19651 cycles = 78.6 us @ 250 MHz)
 ALL TESTS PASSED
 $finish called at time : 2335859 ns : File "C:/ETHZ/PnS_SSD/VerilogFiles/FHE_Unit/FHE_Unit/FHE_Unit.srcs/sim_1/new/tb_fhe_top_wrapper.sv" Line 508
-INFO: xsimkernel Simulation Memory Usage: 28392 KB (Peak: 28392 KB), Simulation CPU Usage: 15624 ms
+INFO: xsimkernel Simulation Memory Usage: 28364 KB (Peak: 28364 KB), Simulation CPU Usage: 15468 ms

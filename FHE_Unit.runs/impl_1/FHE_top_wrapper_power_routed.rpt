@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date             : Sat Dec  5 14:07:06 2026
+| Date             : Sun Dec  6 12:52:03 2026
 | Host             : Nieepie running 64-bit major release  (build 9200)
 | Command          : report_power -file FHE_top_wrapper_power_routed.rpt -pb FHE_top_wrapper_power_summary_routed.pb -rpx FHE_top_wrapper_power_routed.rpx
 | Design           : FHE_top_wrapper
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.805        |
+| Total On-Chip Power (W)  | 0.846        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.235        |
+| Dynamic (W)              | 0.276        |
 | Device Static (W)        | 0.570        |
 | Effective TJA (C/W)      | 0.9          |
 | Max Ambient (C)          | 99.3         |
@@ -52,19 +52,19 @@ Table of Contents
 +-------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                 | Power (W) | Used     | Available | Utilization (%) |
 +-------------------------+-----------+----------+-----------+-----------------+
-| Clocks                  |     0.012 |        3 |       --- |             --- |
-| CLB Logic               |     0.136 |    28932 |       --- |             --- |
-|   LUT as Logic          |     0.134 |    16269 |    230400 |            7.06 |
-|   Register              |     0.001 |     1329 |    460800 |            0.29 |
-|   CARRY8                |    <0.001 |       46 |     28800 |            0.16 |
+| Clocks                  |     0.013 |        3 |       --- |             --- |
+| CLB Logic               |     0.156 |    32868 |       --- |             --- |
+|   LUT as Logic          |     0.153 |    18572 |    230400 |            8.06 |
+|   Register              |     0.002 |     1385 |    460800 |            0.30 |
+|   CARRY8                |    <0.001 |       58 |     28800 |            0.20 |
 |   LUT as Shift Register |    <0.001 |       26 |    101760 |            0.03 |
 |   Others                |     0.000 |       25 |       --- |             --- |
-|   F7/F8 Muxes           |     0.000 |    10822 |    230400 |            4.70 |
-| Signals                 |     0.082 |     6213 |       --- |             --- |
+|   F7/F8 Muxes           |     0.000 |    12368 |    230400 |            5.37 |
+| Signals                 |     0.102 |     6943 |       --- |             --- |
 | Block RAM               |     0.005 |        2 |       312 |            0.64 |
 | DSPs                    |    <0.001 |        1 |      1728 |            0.06 |
 | Static Power            |     0.570 |          |           |                 |
-| Total                   |     0.805 |          |           |                 |
+| Total                   |     0.846 |          |           |                 |
 +-------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -74,7 +74,7 @@ Table of Contents
 +------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source           | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint           |       0.850 |     0.412 |       0.276 |      0.136 |       NA    | Unspecified | NA         |
+| Vccint           |       0.850 |     0.460 |       0.324 |      0.136 |       NA    | Unspecified | NA         |
 | Vccint_io        |       0.850 |     0.070 |       0.000 |      0.070 |       NA    | Unspecified | NA         |
 | Vccbram          |       0.850 |     0.002 |       0.000 |      0.002 |       NA    | Unspecified | NA         |
 | Vccaux           |       1.800 |     0.148 |       0.000 |      0.148 |       NA    | Unspecified | NA         |
@@ -161,15 +161,16 @@ Table of Contents
 +------------------------------+-----------+
 | Name                         | Power (W) |
 +------------------------------+-----------+
-| FHE_top_wrapper              |     0.235 |
-|   adder_cipher               |     0.068 |
-|   mult_cipher                |     0.022 |
+| FHE_top_wrapper              |     0.276 |
+|   adder_cipher               |     0.078 |
+|   mult_cipher                |     0.023 |
 |     gen_banks[0].u_coeff_ram |     0.002 |
 |     gen_banks[1].u_coeff_ram |     0.002 |
 |     u_butterfly              |     0.015 |
 |       u_modmul               |     0.010 |
+|     u_controller             |     0.001 |
 |     u_twiddle_rom            |     0.002 |
-|   mult_loader                |     0.145 |
+|   mult_loader                |     0.174 |
 +------------------------------+-----------+
 
 

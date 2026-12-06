@@ -33,7 +33,7 @@
 module tb_fhe_top_wrapper;
   import fhe_pkg::*;
 
-  localparam time CLK_PERIOD          = 4ns;      // 250 MHz target
+  localparam time CLK_PERIOD          = 5ns;      // 250 MHz target
   localparam time DRIVE_DELAY         = 1ns;      // stimulus changes 1 ns after the rising edge
   localparam int  ADD_TIMEOUT_CYCLES  = 5_000;
   localparam int  MULT_TIMEOUT_CYCLES = 60_000;

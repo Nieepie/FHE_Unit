@@ -63,6 +63,7 @@ set_param power.enableUnconnectedCarry8PinPower 1
 set_param power.enableCarry8RouteBelPower 1
 set_param power.enableLutRouteBelPower 1
 set_param ced.repoPaths C:/Users/nikol/AppData/Roaming/Xilinx/Vivado/2026.1/xhub/board_store/xilinx_board_store/.xhub/Vivado/2026.1/ced_store/Vivado_example_project
+set_msg_config -id {Common 17-41} -limit 10000000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xczu7eg-ffvf1517-2-e
 

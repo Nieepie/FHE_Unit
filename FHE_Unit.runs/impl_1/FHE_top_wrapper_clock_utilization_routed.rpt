@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version      : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date              : Sat Dec  5 14:07:09 2026
+| Date              : Sun Dec  6 12:52:12 2026
 | Host              : Nieepie running 64-bit major release  (build 9200)
 | Command           : report_clock_utilization -file FHE_top_wrapper_clock_utilization_routed.rpt
 | Design            : FHE_top_wrapper

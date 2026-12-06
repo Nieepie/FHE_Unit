@@ -11,7 +11,7 @@ package ntt_pkg;
   localparam int NUM_COEFFS        = 1024;
   localparam int LOG2_NUM_COEFFS   = 10;
   localparam int MODULUS           = 12289;  // prime, MODULUS = 1 (mod 2 * NUM_COEFFS)
-  localparam int COEFF_WIDTH       = 14;
+  localparam int COEFF_WIDTH       = 16;
   localparam int PSI_ROOT_OF_UNITY = 7;      // primitive 2N-th root of unity: psi^N = -1 (mod Q)
 
   typedef logic [COEFF_WIDTH-1:0] coeff_t;

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version              : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date                      : Sat Dec  5 14:05:42 2026
+| Date                      : Sun Dec  6 12:49:35 2026
 | Host                      : Nieepie running 64-bit major release  (build 9200)
 | Command                   : report_io -file FHE_top_wrapper_io_placed.rpt
 | Design                    : FHE_top_wrapper
@@ -25,7 +25,7 @@ Table of Contents
 +---------------+
 | Total User IO |
 +---------------+
-|         28705 |
+|         32803 |
 +---------------+
 
 
